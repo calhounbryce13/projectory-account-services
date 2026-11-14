@@ -310,7 +310,7 @@ const session_start = function(req, res, email){
             res.sendStatus(500);
             return;
         }
-        console.log("STARTING SESSION & RESPONDING STATUS CODE 200 TO THE CLIENT");
+        console.log("STARTING SESSION & RESPONDING STATUS CODE 200 TO THE CLIENT, session object:", req.session);
         res.sendStatus(200);
         return;
     });
