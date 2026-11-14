@@ -62,7 +62,7 @@ app.get('/server-status', (req, res) => {
 });
 
 app.get('/login-status', (req, res)=>{
-    console.log('LOGIN STATUS REQUEST RECIEVED, req object:', req);
+    console.log('LOGIN STATUS REQUEST RECIEVED, req object:', req.session);
     if(req.session){
         console.log("\nrequest session data:",req.session);
         if(req.session.loggedIn){
