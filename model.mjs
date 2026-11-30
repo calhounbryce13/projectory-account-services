@@ -67,7 +67,7 @@ const create_new_user = async(email, password, passKey)=>{
 }
 
 const add_user_project = async(email, project, num)=>{
-    const user = await find_existing_user(email);
+    const user = await check_existing_user(email, true);
     if(num == 0){
         user[0].current.push(project);
     }
@@ -98,7 +98,7 @@ const check_existing_user = async(userEmail, find)=>{
 }
 
 const get_my_projects = async(email, projectType)=>{
-    let user = await find_existing_user(email);
+    let user = await check_existing_user(email, true);
 
     if(projectType == 'current'){
         return user[0].current;
@@ -117,22 +117,25 @@ const add_task_to_existing_project = async(user, task, index)=>{
         is_complete: 0
     }
 
-    let myUser = await find_existing_user(user);
+    let myUser = await check_existing_user(user, true);
     myUser[0].current[index].tasks.push(taskObject);
     await myUser[0].save();
 }
 
 const get_amounts = async(name) => {
-    let user = await find_existing_user(name);
-    if(user.length > 0){
-        const amounts = [];
-        user = user[0];
-        amounts.push(user.planned.length);
-        amounts.push(user.current.length);
-        amounts.push(user.complete.length);
-        return amounts;
+    let user = await check_existing_user(name, true);
+    if(user && user.length){
+        if(user.length > 0){
+            const amounts = [];
+            user = user[0];
+            amounts.push(user.planned.length);
+            amounts.push(user.current.length);
+            amounts.push(user.complete.length);
+            return amounts;
+        }
     }
-    return null;
+    return false;
+
 }
 
 const update_password = async(user, newPword) => {

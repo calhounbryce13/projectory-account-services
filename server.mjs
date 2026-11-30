@@ -62,7 +62,6 @@ app.get('/server-status', (req, res) => {
 });
 
 app.get('/login-status', (req, res)=>{
-    console.log('LOGIN STATUS REQUEST RECIEVED, req object:', req.session);
     if(req.session){
         console.log("\nrequest session data:",req.session);
         if(req.session.loggedIn){
@@ -196,7 +195,7 @@ app.get('/get-amounts', async(req, res) => {
     if(req.session){
         if(req.session.user){
             const data = await User.get_amounts(req.session.user);
-            if(data != null){
+            if(data){
                 res.status(200).json(data);
                 return;
             }
