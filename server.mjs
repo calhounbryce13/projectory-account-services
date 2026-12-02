@@ -82,7 +82,6 @@ app.get('/get-user-email', (req, res)=>{
     }
 });
 
-
 app.post('/projects-view', async(req, res)=>{
     console.log("\nprojects view endpoint hit!\n");
     let validSession = validate_user_session(req);
@@ -142,46 +141,7 @@ app.post('/current-projects-generator', async(req, res)=>{
     }
     res.status(401).json({"Error": "Invalid request session"});
     return;
-
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const duplicate_project_exists = function(userAccount, title){
-    const userProjects = Array.from(userAccount.planned);
-    for(let i = 0; i < userProjects.length; i++){
-        if(title == userProjects[i].title.toLowerCase()) return true;
-    }
-    return false;
-}
-
 
 
 app.post('/planned-projects-generator', async(req, res)=>{
@@ -230,73 +190,6 @@ app.post('/planned-projects-generator', async(req, res)=>{
 });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 app.post('/subtask-generator', (req, res)=>{
     if(req.body && validate_user_session(req)){
         if((req.body['new task']) && (req.body['index'] != null)){
@@ -326,7 +219,6 @@ app.get('/get-amounts', async(req, res) => {
     res.status(400).json({'error': 'invalid session'});
     return;
 });
-
 
 app.post('/logout', (req, res)=>{
     if(req.session){
@@ -413,6 +305,13 @@ app.post('/registration', async(req, res)=>{
 
 /******************************** HELPER FUNCTIONS ********************************************************************/
 
+const duplicate_project_exists = function(userAccount, title){
+    const userProjects = Array.from(userAccount.planned);
+    for(let i = 0; i < userProjects.length; i++){
+        if(title == userProjects[i].title.toLowerCase()) return true;
+    }
+    return false;
+}
 
 const validate_user_session = function(req){
     if(req.session){
