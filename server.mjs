@@ -150,7 +150,7 @@ app.post('/planned-projects-generator', async(req, res)=>{
         const email = req.session.user;
         const title = String(req.body['title']).toLowerCase();
         const goal = String(req.body['goal']).toLowerCase();
-        if(title == "" || goal == ""){
+        if(title.length == 0 || goal.length == 0){
             const response = await User.check_existing_user(email, true);
             if(response){
                 if(response != 1){
