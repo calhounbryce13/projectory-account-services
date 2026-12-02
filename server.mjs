@@ -83,9 +83,6 @@ app.get('/get-user-email', (req, res)=>{
 });
 
 
-
-
-
 app.post('/projects-view', async(req, res)=>{
     console.log("\nprojects view endpoint hit!\n");
     let validSession = validate_user_session(req);
@@ -148,35 +145,157 @@ app.post('/current-projects-generator', async(req, res)=>{
 
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const duplicate_project_exists = function(userAccount, title){
+    const userProjects = Array.from(userAccount.planned);
+    for(let i = 0; i < userProjects.length; i++){
+        if(title == userProjects[i].title.toLowerCase()) return true;
+    }
+    return false;
+}
+
+
+
 app.post('/planned-projects-generator', async(req, res)=>{
     let validSession = validate_user_session(req);
     if(validSession){
         const email = req.session.user;
-        const title = req.body['title'];
-        const goal = req.body['goal'];
-        if(!(User.duplicate_exists(email, title, "planned"))){
-            if((title != "") && (goal != "")){
-                const project = {
-                    title: title,
-                    goal: goal
-                };
-                try{
-                    await User.add_user_project(email, project, 1);
-                    res.status(200).json("planned project added");
-                }catch(e){
-                    console.error(e);
-                    res.status(500).json({"Error": "Issue adding the planned project"});
+        const title = String(req.body['title']).toLowerCase();
+        const goal = String(req.body['goal']).toLowerCase();
+        if(title == "" || goal == ""){
+            const response = await User.check_existing_user(email, true);
+            if(response){
+                if(response != 1){
+                    const userAccount = response[0];
+                    if(!duplicate_project_exists(userAccount, title)){
+                        const project = {
+                            title: title,
+                            goal: goal
+                        };
+                        if(await User.add_user_project(project, 1, userAccount)){
+                            res.sendStatus(201);
+                            return;
+                        }
+                        console.error("planned-projects-generator DBMS error 2");
+                        res.sendStatus(502);
+                        return;
+                    }
+                    console.error("planned-projects-generator duplicate project title error");
+                    res.sendStatus(403); 
+                    return;
                 }
+                console.error("planned-projects-generator user not found error");
+                res.sendStatus(404); 
                 return;
             }
-            res.status(400).json({"Error": "Missing title and/or goal"});
+            console.error("planned-projects-generator DBMS error 1");
+            res.sendStatus(500); 
             return;
         }
-        res.status(409).json({"Error": "Duplicate exists in the same section"})
+        console.error("planned-projects-generator invalid request body error");
+        res.sendStatus(400); 
+        return;
     }
-    res.status(401).json({"Error": "Invalid request session"});
+    console.error("planned-projects-generator invalid session error");
+    res.status(401); 
     return;
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 app.post('/subtask-generator', (req, res)=>{
     if(req.body && validate_user_session(req)){
@@ -199,12 +318,15 @@ app.get('/get-amounts', async(req, res) => {
                 res.status(200).json(data);
                 return;
             }
+            console.error("Get-amounts DBMS ERROR");
             res.status(500).json({'error': 'issue communicating with database'});
+            return;
         }
     }
     res.status(400).json({'error': 'invalid session'});
     return;
 });
+
 
 app.post('/logout', (req, res)=>{
     if(req.session){

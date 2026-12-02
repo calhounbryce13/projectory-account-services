@@ -3,6 +3,13 @@ Author: Bryce Calhoun
 Description: Backend database model for Projectory's frontend
 */
 
+
+
+//todo: the model within the MVC design 
+//todo: pattern is responsible for handling direct communication 
+//todo: with the database. Any mutations or calculations that need 
+//todo: to be made should be passed to the controller
+
 import mongoose from 'mongoose';
 import 'dotenv/config';
 
@@ -66,27 +73,56 @@ const create_new_user = async(email, password, passKey)=>{
     }
 }
 
-const add_user_project = async(email, project, num)=>{
-    const user = await check_existing_user(email, true);
-    if(num == 0){
-        user[0].current.push(project);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const add_user_project = async(project, num, user)=>{
+    switch(num){
+        case 0:
+            user.current.push(project);
+            break;
+        case 1:
+            user.planned.push(project);
+            break;
+        case 2:
+            user.complete.push(project);
+            break;
     }
-    else if(num == 1){
-        user[0].planned.push(project);
+    try{
+        await user.save();
+    }catch(error){
+        console.error(error);
+        return false;
     }
-    else if(num == 2){
-        user[0].complete.push(project);
-    }
-    await user[0].save();
+    return true;
 }
 
 const check_existing_user = async(userEmail, find)=>{
-    console.log("CHECKING FOR EXISTING USER", userEmail);
     let filter = {email: userEmail};
     try{
         let knownUsers = Array.from(await User.find(filter));
         if(knownUsers.length != 0){
-            console.log("RESPONDING TO CONTROLLER W/ USER INFO", knownUsers);
             if(find) return knownUsers;
             return 2;
         }
@@ -96,6 +132,21 @@ const check_existing_user = async(userEmail, find)=>{
     }
     return 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const get_my_projects = async(email, projectType)=>{
     let user = await check_existing_user(email, true);
@@ -148,27 +199,11 @@ const update_password = async(user, newPword) => {
     return false;
 };
 
-const duplicate_exists = async(user, questionableTitle, projectSection) => {
-    try{
-        const accounts = await User.find({email: user});
-        const userAccount = accounts[0];
-        if(!(userAccount.projectSection)) throw "invalid project section passsed to duplicate check";
-        Array.from(userAccount.projectSection);
-        for(let i = 0; i < (userAccount.projectSection).length; i++){
-            if((project.title).toLowerCase() == questionableTitle.toLowerCase()) return true;
-        }
-    }catch(e){
-        console.error(e);
-        return true;
-    }
-    return false;
-}
-
 
 ////////////////////////////////////////////////////////////////
 
 export default { 
                 update_password, create_new_user, check_existing_user, 
                 add_user_project, get_my_projects, add_task_to_existing_project, 
-                get_amounts, duplicate_exists
+                get_amounts
                 }
