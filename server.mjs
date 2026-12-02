@@ -148,9 +148,8 @@ app.post('/planned-projects-generator', async(req, res)=>{
     let validSession = validate_user_session(req);
     if(validSession){
         const email = req.session.user;
-        const title = String(req.body['title']).toLowerCase();
-        const goal = String(req.body['goal']).toLowerCase();
-        console.log("data:", title, goal);
+        const title = String(req.body['title']);
+        const goal = String(req.body['goal']);
         if(title.length != 0 && goal.length != 0){
             const response = await User.check_existing_user(email, true);
             if(response){
