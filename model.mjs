@@ -63,12 +63,15 @@ let User = mongoose.model('User', userSchema, 'user-data');
 
 
 async() => {
+    console.log("running update");
     let users = await User.find({});
     users = Array.from(users);
+    console.log(users);
     users.forEach(async(userData) => {
         let projects = userData.planned;
         projects = Array.from(projects);
         projects.forEach((userProject) => {
+            console.log(userProject.title);
             if(!(userProject.interest)){
                 userProject["interest"] = 0;
             }
@@ -77,7 +80,6 @@ async() => {
     });
     return;
 }
-
 
 
 const create_new_user = async(email, password, passKey)=>{
