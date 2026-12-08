@@ -62,7 +62,7 @@ let User = mongoose.model('User', userSchema, 'user-data');
 ////////////////////////////////////////////////////////////////
 
 
-async() => {
+(async() => {
     console.log("running update");
     let users = await User.find({});
     users = Array.from(users);
@@ -79,7 +79,7 @@ async() => {
         await userData.save();
     });
     return;
-}
+})();
 
 
 const create_new_user = async(email, password, passKey)=>{
