@@ -26,8 +26,6 @@ db.once("open", ()=>{
 
 
 ////////////////////////////////////////////////////////////////
-
-
 const Task = new mongoose.Schema({
     task_description: String,
     due_date: Date,
@@ -36,7 +34,8 @@ const Task = new mongoose.Schema({
 
 const planned_projects = new mongoose.Schema({
     title: String,
-    goal: String
+    goal: String,
+    interest: Number
 });
 
 const current_projects = new mongoose.Schema({
@@ -62,6 +61,25 @@ let User = mongoose.model('User', userSchema, 'user-data');
 
 ////////////////////////////////////////////////////////////////
 
+
+async() => {
+    let users = await User.find({});
+    users = Array.from(users);
+    users.forEach(async(userData) => {
+        let projects = userData.planned;
+        projects = Array.from(projects);
+        projects.forEach((userProject) => {
+            if(!(userProject.interest)){
+                userProject["interest"] = 0;
+            }
+        });
+        await userData.save();
+    });
+    return;
+}
+
+
+
 const create_new_user = async(email, password, passKey)=>{
     const newAccount = new User({email: email, password:password, passKey:passKey, current: [], planned: [], complete:[]});
     try{
@@ -72,30 +90,6 @@ const create_new_user = async(email, password, passKey)=>{
         return false;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 const add_user_project = async(project, num, user)=>{
     switch(num){
@@ -132,21 +126,6 @@ const check_existing_user = async(userEmail, find)=>{
     }
     return 1;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 const get_my_projects = async(email, projectType)=>{
     let user = await check_existing_user(email, true);
@@ -198,7 +177,6 @@ const update_password = async(user, newPword) => {
     }
     return false;
 };
-
 
 ////////////////////////////////////////////////////////////////
 

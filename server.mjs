@@ -158,7 +158,8 @@ app.post('/planned-projects-generator', async(req, res)=>{
                     if(!duplicate_project_exists(userAccount, title)){
                         const project = {
                             title: title,
-                            goal: goal
+                            goal: goal,
+                            interest: 0
                         };
                         if(await User.add_user_project(project, 1, userAccount)){
                             res.sendStatus(201);
