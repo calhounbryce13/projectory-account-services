@@ -47,14 +47,16 @@ app.put('/update-password', async(req, res) => {
     const user = req.body["user"];
     const newPword = req.body["newPword"];
     if(user && newPword){
-        const hashedPassword = await bcrypt.hash(newPword, 12);
-        const result = await User.update_password(user, hashedPassword);
-        res.sendStatus(200);
+        const hashedPassword = await bcrypt.hash(newPword, Math.floor(Math.random() * 10000));
+        if(await User.update_password(user, hashedPassword)){
+            res.sendStatus(200);
+            return;
+        }
+        res.sendStatus(500);
         return;
     }
-    res.status(400).json("error: invalid body");
+    res.sendStatus(400);
     return;
-
 });
 
 app.get('/server-status', (req, res) => {
@@ -143,7 +145,6 @@ app.post('/current-projects-generator', async(req, res)=>{
     return;
 });
 
-
 app.post('/planned-projects-generator', async(req, res)=>{
     let validSession = validate_user_session(req);
     if(validSession){
@@ -189,7 +190,6 @@ app.post('/planned-projects-generator', async(req, res)=>{
     res.status(401); 
     return;
 });
-
 
 app.post('/subtask-generator', (req, res)=>{
     if(req.body && validate_user_session(req)){

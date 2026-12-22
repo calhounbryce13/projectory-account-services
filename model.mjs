@@ -5,10 +5,10 @@ Description: Backend database model for Projectory's frontend
 
 
 
-//todo: the model within the MVC design 
-//todo: pattern is responsible for handling direct communication 
-//todo: with the database. Any mutations or calculations that need 
-//todo: to be made should be passed to the controller
+//^ the model within the MVC design 
+//^ pattern is responsible for handling direct communication 
+//^ with the database. Any mutations or calculations that need 
+//^ to be made should be passed to the controller.
 
 import mongoose from 'mongoose';
 import 'dotenv/config';
@@ -155,10 +155,12 @@ const update_password = async(user, newPword) => {
         await User.findOneAndUpdate({email: user}, {$set : {password: newPword}});
         return true;
     }catch(error){
-        console.log(error);
+        console.error(error);
     }
     return false;
 };
+
+console.log(await update_password("calhounbryce13@gmail.com", "T4113ngr_10010137$"));
 
 ////////////////////////////////////////////////////////////////
 

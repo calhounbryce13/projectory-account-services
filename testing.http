@@ -71,6 +71,6 @@ PUT http://127.0.0.1:3000/update-password
 Content-Type: application/json
 
 {
-    "user": "",
-    "newPword": ""
+    "user": "calhounbryce13@gmail.com",
+    "newPword": "T4113ngr_10010137$"
 }
