@@ -160,7 +160,7 @@ const update_password = async(user, newPword) => {
     return false;
 };
 
-console.log(await update_password("calhounbryce13@gmail.com", "T4113ngr_10010137$"));
+//console.log(await update_password("calhounbryce13@gmail.com", "T4113ngr_10010137$"));
 
 ////////////////////////////////////////////////////////////////
 
